@@ -19,5 +19,5 @@ from django.urls import path
 from authuser import views
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('register/', view=views.register_user)
+    path('register/', view=views.register_user)
 ]
