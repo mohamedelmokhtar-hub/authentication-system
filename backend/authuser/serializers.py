@@ -5,7 +5,7 @@ from .models import Task
 class Userserializer(serializers.ModelSerializer):
     class Meta:
         model=User
-        fields=['id','password','username']
+        fields=['id','password','username','email']
 
 class taskserializer(serializers.ModelSerializer):
     class Meta:
