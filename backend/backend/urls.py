@@ -20,5 +20,6 @@ from authuser import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/', view=views.register_user),
-    path('list/',view=views.listUsers)
+    path('list/',view=views.listUsers),
+    path('login/', view=views.Login.as_view(), name='login'), # <-- Add this line
 ]

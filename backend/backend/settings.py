@@ -44,8 +44,15 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'authuser',
     'rest_framework',
+    'rest_framework.authtoken',
     'pymysql'
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
