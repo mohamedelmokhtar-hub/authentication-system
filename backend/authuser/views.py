@@ -15,3 +15,12 @@ def register_user(request):
             serializer.save()
             return Response({"message":"Created seuccussfull"},status=status.HTTP_202_ACCEPTED)
     return Response({"message":"Only Post request"},status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['GET'])
+def listUsers(request):
+    if request.method!='GET':
+        return Response({"message":"Only GET request"},status=status.HTTP_400_BAD_REQUEST)
+    users=User.objects.all()
+    serializer=Userserializer(users,many=True)
+    return Response(serializer.data,status=status.HTTP_202_ACCEPTED)
+
