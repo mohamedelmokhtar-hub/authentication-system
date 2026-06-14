@@ -1,6 +1,7 @@
 from django.contrib.auth import authenticate
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.authtoken.models import Token
@@ -15,7 +16,7 @@ def register_user(request):
         serializer=Userserializer(data=user)
         if serializer.is_valid():
             serializer.save()
-            return Response({"message":"Created seuccussfull"},status=status.HTTP_202_ACCEPTED)
+            return Response({"message":"Created succussfull"},status=status.HTTP_202_ACCEPTED)
     
 
 @api_view(['GET'])
@@ -44,3 +45,13 @@ class Login(APIView):
             "message": "Login successful!"
         }, status=status.HTTP_200_OK)
         
+
+
+class Profile(APIView):
+    permission_classes=[IsAuthenticated]
+    def get(self, request):
+        return Response({
+            "username": request.user.username,
+             "tasks":list(request.user.Tasks.all().values())
+        })
+
