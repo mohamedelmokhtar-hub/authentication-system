@@ -22,5 +22,7 @@ urlpatterns = [
     path('register/', view=views.register_user),
     path('list/',view=views.listUsers),
     path('login/', view=views.Login.as_view(), name='login'), # <-- Add this line
-    path('profile/',view=views.Profile.as_view())
+    path('profile/',view=views.Profile.as_view()),
+    path('task/add/',view=views.add_task.as_view()),
+    path('logout/',view=views.logout.as_view())
 ]

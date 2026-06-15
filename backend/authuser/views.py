@@ -6,7 +6,7 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.authtoken.models import Token
 from django.contrib.auth.models import User
-from .serializers import Userserializer
+from .serializers import Userserializer,taskserializer
 
 @api_view(['POST'])
 def register_user(request):
@@ -55,3 +55,20 @@ class Profile(APIView):
              "tasks":list(request.user.Tasks.all().values())
         })
 
+class add_task(APIView):
+    permission_classes=[IsAuthenticated]
+    def post(self,request):
+        serializer=taskserializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save(author=request.user)
+            return Response({'message':'created succussfuly'},status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+class logout(APIView):
+    permission_classes=[IsAuthenticated]
+    def post(self, request):
+        request.user.auth_token.delete()
+
+        return Response({
+            "message": "Logged out successfully"
+        })
