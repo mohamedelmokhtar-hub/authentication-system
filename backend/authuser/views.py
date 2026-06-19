@@ -9,6 +9,7 @@ from rest_framework.authtoken.models import Token
 from django.contrib.auth.models import User
 from .serializers import Userserializer,taskserializer
 from .models import Task
+from .permissions import IsAuthor
 
 @api_view(['POST'])
 def register_user(request):
@@ -70,4 +71,7 @@ class logout(APIView):
 class tasks(ModelViewSet):
     queryset=Task.objects.all()
     serializer_class=taskserializer
-    permission_classes=[IsAuthenticated]
+    permission_classes=[IsAuthenticated,IsAuthor]
+
+    def get_queryset(self):
+        return Task.objects.filter(author=self.request.user)
