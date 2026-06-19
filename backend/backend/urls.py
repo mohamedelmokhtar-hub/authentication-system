@@ -15,8 +15,13 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from authuser import views
+from rest_framework.routers import DefaultRouter
+
+route=DefaultRouter()
+route.register('tasks',views.tasks)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/', view=views.register_user),
@@ -24,5 +29,7 @@ urlpatterns = [
     path('login/', view=views.Login.as_view(), name='login'), # <-- Add this line
     path('profile/',view=views.Profile.as_view()),
     path('task/add/',view=views.add_task.as_view()),
-    path('logout/',view=views.logout.as_view())
+    path('logout/',view=views.logout.as_view()),
+    path('',include(route.urls))
+
 ]
