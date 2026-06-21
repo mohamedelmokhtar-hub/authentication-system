@@ -1,15 +1,17 @@
 from django.contrib.auth import authenticate
-from rest_framework.response import Response
-from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.decorators import api_view
-from rest_framework.views import APIView
-from rest_framework.viewsets import ModelViewSet
-from rest_framework.authtoken.models import Token
 from django.contrib.auth.models import User
 from .serializers import Userserializer,taskserializer
 from .models import Task
 from .permissions import IsAuthor
+
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view,action
+from rest_framework.views import APIView
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.authtoken.models import Token
+
 
 @api_view(['POST'])
 def register_user(request):
@@ -72,6 +74,12 @@ class tasks(ModelViewSet):
     queryset=Task.objects.all()
     serializer_class=taskserializer
     permission_classes=[IsAuthenticated,IsAuthor]
-
     def get_queryset(self):
         return Task.objects.filter(author=self.request.user)
+    
+    @action(detail=False,methods=['get'])
+    def completed(self,request):
+        tasks=Task.objects.filter(comleted=True)
+        serializer=self.get_serializer(tasks,many=True)
+        return Response(serializer.data)
+        
