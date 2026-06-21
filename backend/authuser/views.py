@@ -1,4 +1,9 @@
 from django.contrib.auth import authenticate
+from django.contrib.auth.models import User
+from .serializers import Userserializer,taskserializer
+from .models import Task
+from .permissions import IsAuthor
+
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -6,10 +11,7 @@ from rest_framework.decorators import api_view,action
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.authtoken.models import Token
-from django.contrib.auth.models import User
-from .serializers import Userserializer,taskserializer
-from .models import Task
-from .permissions import IsAuthor
+
 
 @api_view(['POST'])
 def register_user(request):
